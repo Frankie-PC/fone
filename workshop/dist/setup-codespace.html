@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set Up Your Codespace | Agent Interoperability Workshop</title>
+  <link rel="stylesheet" href="assets/workshop.css">
+  <script>
+    (function () {
+      var stored = localStorage.getItem("p3394.theme");
+      var preferred = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = stored || preferred;
+    }());
+  </script>
+</head>
+<body data-slug="setup-codespace">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header>
+  <div class="topbar">
+    <a class="brand" href="index.html" aria-label="Agent Interoperability Workshop home">
+      <img class="brand-logo brand-logo-light" src="assets/gs-cloud-logo.png" alt="" width="40" height="40">
+      <img class="brand-logo brand-logo-dark" src="assets/gs-cloud-logo-night-2.png" alt="" width="40" height="40">
+      <span>Agent Interoperability Workshop</span>
+    </a>
+    <div class="topbar-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour mode" aria-pressed="false">
+        <span class="theme-toggle-icon" aria-hidden="true"></span>
+        <span data-theme-label>Light</span>
+      </button>
+      <nav aria-label="Primary">
+  <ul>
+    <li><a href="sitemap.html">Sitemap</a></li>
+    <li><a href="troubleshooting.html">Troubleshooting</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+  </ul>
+</nav>
+
+    </div>
+  </div>
+</header>
+<div class="layout">
+<main id="main" tabindex="-1">
+
+<h1>Set Up Your Codespace</h1>
+<p class="lede">Open the workshop workspace in GitHub Codespaces, then prove the CLI is ready before you touch your agent.</p>
+
+<h2>Purpose</h2>
+<p>Everything you build today happens inside a Codespace, so the whole room starts on the same branch, the same Python environment, and the same port-forwarding model — no "works on my machine" surprises. Get yours open and run a few checks now, and every later step can trust that your terminal is sound.</p>
+
+<h2>What you'll do</h2>
+<ul>
+  <li>Open the facilitator's workspace in GitHub Codespaces.</li>
+  <li>Land in a ready terminal on the workshop branch, with dependencies installed.</li>
+  <li>Confirm the <code>fone</code> CLI runs and validates a workshop manifest.</li>
+</ul>
+
+<h2>Commands</h2>
+<p>Start with the event workspace values:</p>
+<ul>
+  <li>Repository: <a href="TODO: workshop repository URL">TODO: workshop repository URL</a></li>
+  <li>Branch: <code>TODO: Codespace branch</code></li>
+  <li>Template/details: <code>TODO: Codespace template or creation details</code></li>
+</ul>
+<p>In GitHub, choose <strong>Code</strong>, then <strong>Codespaces</strong>, then create or open the Codespace for the facilitator's branch or template. Wait until setup finishes and the terminal prompt is ready.</p>
+<p>Do not commit secrets, API keys, private keys, bearer tokens, wallet files, local credentials, personal credentials, or provider configuration files to the repository.</p>
+<p>Now look around from inside the Codespace terminal. The first three commands tell you where you landed and which branch is active; the last two confirm the CLI is installed and that it can read and validate a real manifest end to end.</p>
+<pre><code class="language-shell">pwd
+ls
+git branch --show-current
+
+uv run fone version
+uv run fone manifest validate examples/workshop_ping/manifest.yaml --strict</code></pre>
+<p>The <code>examples/workshop_ping</code> example is separate from your attendee agent. It uses <code>http://127.0.0.1:8089</code> when that example is run directly; your attendee agent uses <code>http://127.0.0.1:8080</code>.</p>
+
+<h2>Verify</h2>
+<ul>
+  <li>You have a terminal prompt inside the Codespace.</li>
+  <li><code>git branch --show-current</code> matches <code>TODO: Codespace branch</code> (or the facilitator's template instructions).</li>
+  <li><code>uv run fone version</code> prints <code>0.18.1</code> or newer.</li>
+  <li><code>uv run fone manifest validate ... --strict</code> exits cleanly with no errors.</li>
+</ul>
+<p>That clean validation is the green light: your environment can load and check a P3394 manifest, which is exactly what you'll be writing your own version of next.</p>
+
+<nav class="page-nav" aria-label="Page navigation">
+  <div>
+    <h2>Previous</h2>
+    <p class="previous-links"><a href="introduction.html">Introduction</a></p>
+  </div>
+  <div>
+    <h2>Next</h2>
+    <p class="next-links"><a href="interface-setup.html">Interface Setup</a></p>
+  </div>
+</nav>
+</main>
+<aside class="side-panel" aria-label="Guide navigation">
+  <h2>Current Step</h2>
+  <p class="current-step"><strong>Set Up Your Codespace</strong><br><span>Setup</span></p>
+  <h2>Previous</h2>
+  <ul class="step-links">
+    <li><a href="introduction.html">Introduction</a></li>
+  </ul>
+  <h2>Next</h2>
+  <ul class="step-links">
+    <li><a href="interface-setup.html">Interface Setup</a></li>
+  </ul>
+  <h2>This Phase</h2>
+  <ol class="phase-links">
+    <li><a href="setup-codespace.html" aria-current="page">Set Up Your Codespace</a></li>
+    <li><a href="interface-setup.html">Interface Setup</a></li>
+  </ol>
+  <h2>Guide Tools</h2>
+  <ul>
+    <li><a href="event-rules.html">Event Rules</a></li>
+    <li><a href="concepts.html">Concepts</a></li>
+    <li><a href="sitemap.html">Human sitemap</a></li>
+    <li><a href="llms.txt">llms.txt</a></li>
+    <li><a href="sitemap.json">sitemap.json</a></li>
+  </ul>
+</aside>
+</div>
+
+<footer>
+  <p>Static workshop guide. Built from <code>workshop/pages.yaml</code>, <code>workshop/pages/*.html</code>, and Markdown sources.</p>
+</footer>
+<script src="assets/workshop.js"></script>
+</body>
+</html>
+
